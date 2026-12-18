@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Time until next meeting</title>
+  <meta name="theme-color" content="#FBF6F0">
+
+  <!--
+    COUNTDOWN NUMBERS: Cormorant Garamond (free, SIL Open Font Licence) from Google Fonts.
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+
+  <!--
+    HEADING: Sloop Script (commercial font by Richard Lipton / Lipton Letter Design).
+    It is NOT free, so it is not bundled here. Choose ONE option:
+
+    OPTION A – Self-host (recommended):
+      Buy a Web licence for Sloop Script (Regular) from liptonletterdesign.com,
+      then place the web font file at:  fonts/SloopScript-Regular.woff2
+      (next to this index.html). The @font-face rule below loads it.
+      If your file has a different name, change the url() below to match EXACTLY
+      (GitHub Pages is case-sensitive).
+
+    OPTION B – Adobe Fonts (if you have a Creative Cloud subscription):
+      Create a Web Project containing Sloop Script on fonts.adobe.com, paste the
+      <link> tag Adobe gives you on the line below, and add the CSS family name Adobe
+      shows you (for example "sloop-script-pro") to the start of --font-script.
+  -->
+  <!-- <link rel="stylesheet" href="https://use.typekit.net/YOUR-KIT-ID.css"> -->
+
+  <script type="text/javascript" src="https://me.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=MLJQFOpdBuD0zZ-pLl3Egl3EYUvZiIMRw5SHsiqhSUxlk51WzkGCNrvrnJ1h-u8RkMUECC9eieVWd6pVh8SDiLLJjkfbpM0GHb6C-yUtmQNER6opKlGZSh7TD6n6w0XfgB_pSoM9oxLEjcLcCtpXoKb1Kqc8_zBVKOuHMTQmcxsRllStBPoJvJommrse41CBCIw3ijWClSOHcpJXkpKAdWDmp_EGJREBqYCgA9DnMj5eJMaURiRAYTYj6Ou45YTMMAG-ZWSq-eubJvOt7FIlh_Nd4eQIj9L8I8Ks5JcHzGiCAoS1T-Xu9idl1jUpZvEs" charset="UTF-8"></script><style>
+    @font-face {
+      font-family: "Sloop Script";
+      src: url("fonts/SloopScript-Regular.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block; /* avoids a flash of a different font while Sloop loads */
+    }
+
+    :root {
+      /* Palette */
+      --ivory:        #FBF6F0;
+      --blush:        #F5E4E3;
+      --lavender:     #E9E1EE;
+      --champagne:    #CDB78F;
+      --champagne-lt: #DDCBA9;
+      --rose:         #BC8E97;
+      --plum:         #5B3A4C;   /* main text  – contrast ≈ 10:1 on ivory */
+      --plum-soft:    #7E5869;   /* labels     – contrast ≈ 6:1 on ivory  */
+
+      /* Type */
+      --font-script: "Sloop Script", "Cormorant Garamond", Georgia, serif;
+      --font-serif:  "Cormorant Garamond", "Cormorant", Garamond, Georgia, "Times New Roman", serif;
+
+      /* Frame geometry (desktop/tablet) */
+      --inset: 22px;    /* distance from screen edge to outer line   */
+      --corner: 110px;  /* size of each corner ornament               */
+      --gap: 8px;       /* double-rule thickness (outer line to inner) */
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body { height: 100%; margin: 0; }
+
+    body {
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(ellipse 70% 55% at 50% 48%, rgba(245, 228, 227, 0.95) 0%, rgba(245, 228, 227, 0) 70%),
+        radial-gradient(circle at 88% 8%,  rgba(233, 225, 238, 0.55) 0%, rgba(233, 225, 238, 0) 38%),
+        radial-gradient(circle at 12% 92%, rgba(233, 225, 238, 0.50) 0%, rgba(233, 225, 238, 0) 38%);
+      background-attachment: fixed;
+      color: var(--plum);
+      font-family: var(--font-serif);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+    }
+
+    /* ---------- Central content ---------- */
+    main {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: calc(var(--inset) + var(--corner) * 0.55) 2.5rem;
+      animation: appear 1.8s ease-out both;
+    }
+
+    h1 {
+      margin: 0 0 clamp(2.5rem, 8vh, 5rem);
+      font-family: var(--font-script);
+      font-weight: 400;
+      font-size: clamp(2.6rem, 8.5vw, 5.6rem);
+      line-height: 1.25;
+      color: var(--plum);
+      letter-spacing: 0.005em;
+    }
+
+    .countdown {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      color: var(--plum);
+    }
+
+    .unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .num,
+    .sep {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(2.3rem, 12vw, 6rem);
+      line-height: 1;
+    }
+
+    .num {
+      min-width: 2ch;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .sep {
+      color: var(--rose);
+      margin: 0 0.28em;
+      transform: translateY(-0.05em);
+    }
+
+    .label {
+      margin-top: clamp(0.55rem, 1.6vh, 1rem);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(0.85rem, 1.7vw, 1.1rem);
+      letter-spacing: 0.06em;
+      color: var(--plum-soft);
+    }
+
+    .arrived {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(2.6rem, 9vw, 5.6rem);
+      line-height: 1.1;
+      color: var(--plum);
+      animation: appear 2s ease-out both;
+    }
+
+    [hidden] { display: none !important; }
+
+    .visually-hidden {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0; border: 0;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+    }
+
+    /* ---------- Ornate frame ---------- */
+    .frame {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      animation: appear 2.4s ease-out both;
+    }
+
+    .edge {
+      position: absolute;
+      border: 0 solid var(--champagne);
+    }
+    .edge.top, .edge.bottom {
+      left: calc(var(--inset) + var(--corner));
+      right: calc(var(--inset) + var(--corner));
+      height: var(--gap);
+    }
+    .edge.left, .edge.right {
+      top: calc(var(--inset) + var(--corner));
+      bottom: calc(var(--inset) + var(--corner));
+      width: var(--gap);
+    }
+    .edge.top    { top: var(--inset);    border-top-width: 1px;    border-bottom: 1px solid var(--champagne-lt); }
+    .edge.bottom { bottom: var(--inset); border-bottom-width: 1px; border-top: 1px solid var(--champagne-lt); }
+    .edge.left   { left: var(--inset);   border-left-width: 1px;   border-right: 1px solid var(--champagne-lt); }
+    .edge.right  { right: var(--inset);  border-right-width: 1px;  border-left: 1px solid var(--champagne-lt); }
+
+    .corner {
+      position: absolute;
+      width: var(--corner);
+      height: var(--corner);
+      overflow: visible;
+    }
+    .corner.tl { top: var(--inset);    left: var(--inset); }
+    .corner.tr { top: var(--inset);    right: var(--inset);  transform: scaleX(-1); }
+    .corner.bl { bottom: var(--inset); left: var(--inset);   transform: scaleY(-1); }
+    .corner.br { bottom: var(--inset); right: var(--inset);  transform: scale(-1, -1); }
+
+    .corner .simple { display: none; }
+
+    .mid {
+      position: absolute;
+      left: 50%;
+      width: 140px;
+      height: 26px;
+      margin-left: -70px;
+      overflow: visible;
+      display: none;
+    }
+    .mid.top    { top: var(--inset); }
+    .mid.bottom { bottom: var(--inset); transform: scaleY(-1); }
+
+    /* Shared stroke styling for the SVG ornaments */
+    .line    { fill: none; stroke: var(--champagne);    stroke-width: 1; }
+    .line-lt { fill: none; stroke: var(--champagne-lt); stroke-width: 1; }
+    .flour   { fill: none; stroke: var(--rose); stroke-width: 0.9; stroke-linecap: round; opacity: 0.85; }
+    .leaf    { fill: var(--rose); opacity: 0.35; }
+    .jewel   { fill: var(--champagne); }
+
+    /* Large screens: add the small centre ornaments on top and bottom edges */
+    @media (min-width: 900px) and (min-height: 600px) {
+      .mid { display: block; }
+      .edge.top, .edge.bottom {
+        -webkit-mask-image: linear-gradient(to right, #000 calc(50% - 50px), transparent calc(50% - 50px), transparent calc(50% + 50px), #000 calc(50% + 50px));
+                mask-image: linear-gradient(to right, #000 calc(50% - 50px), transparent calc(50% - 50px), transparent calc(50% + 50px), #000 calc(50% + 50px));
+      }
+    }
+
+    /* Phones (portrait) and short landscape screens: lighter frame */
+    @media (max-width: 600px), (max-height: 500px) {
+      :root {
+        --inset: 10px;
+        --corner: 64px;
+        --gap: 6px;
+      }
+      .corner .full   { display: none; }
+      .corner .simple { display: inline; }
+      main { padding: 4.5rem 1.25rem; }
+      .sep { margin: 0 0.2em; }
+    }
+
+    @media (max-height: 500px) {
+      h1 { margin-bottom: 1.5rem; font-size: clamp(2rem, 7vw, 3.2rem); }
+      .num, .sep, .arrived { font-size: clamp(2rem, 7vw, 3.4rem); }
+      main { padding: 2.5rem 4rem; }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      main, .frame, .arrived { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative frame (hidden from screen readers) -->
+  <div class="frame" aria-hidden="true">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <!-- Full corner ornament: 110 x 110, drawn for the top-left corner -->
+        <symbol id="corner-full" viewBox="0 0 110 110" overflow="visible">
+          <path class="line"    d="M110,0.5 H26 A25.5,25.5 0 0 1 0.5,26 V110"/>
+          <path class="line-lt" d="M110,7.5 H33 A26,26 0 0 1 7.5,33 V110"/>
+          <path class="jewel"   d="M9,5 L13,9 L9,13 L5,9 Z"/>
+          <!-- main tendrils -->
+          <path class="flour" d="M30,30 C42,22 60,17 80,15.5 C88,15 92,20 88,23.5 C84.5,26.5 80,23 82.5,20.5"/>
+          <path class="flour" d="M30,30 C22,42 17,60 15.5,80 C15,88 20,92 23.5,88 C26.5,84.5 23,80 20.5,82.5"/>
+          <!-- secondary tendrils -->
+          <path class="flour" d="M36,36 C46,31 55,31 63,34.5 C66,36 65.5,39.5 62.5,39"/>
+          <path class="flour" d="M36,36 C31,46 31,55 34.5,63 C36,66 39.5,65.5 39,62.5"/>
+          <!-- centre leaf and dot -->
+          <path class="leaf"  d="M33,33 Q47,37 50,50 Q37,47 33,33 Z"/>
+          <circle class="jewel" cx="56" cy="56" r="1.6"/>
+        </symbol>
+
+        <!-- Simplified corner ornament for phones: 64 x 64 -->
+        <symbol id="corner-simple" viewBox="0 0 64 64" overflow="visible">
+          <path class="line"    d="M64,0.5 H18 A17.5,17.5 0 0 1 0.5,18 V64"/>
+          <path class="line-lt" d="M64,5.5 H24 A23,23 0 0 1 5.5,24 V64"/>
+          <path class="jewel"   d="M6,3.5 L8.5,6 L6,8.5 L3.5,6 Z"/>
+          <path class="flour" d="M21,21 C28,15.5 37,12.5 47,11.5 C52,11 54,14.5 51.5,16.5"/>
+          <path class="flour" d="M21,21 C15.5,28 12.5,37 11.5,47 C11,52 14.5,54 16.5,51.5"/>
+          <circle class="jewel" cx="28" cy="28" r="1.3"/>
+        </symbol>
+
+        <!-- Centre ornament for top/bottom edges (large screens): 140 x 26 -->
+        <symbol id="mid-orn" viewBox="0 0 140 26" overflow="visible">
+          <path class="line"    d="M20,0.5 H50 M90,0.5 H120"/>
+          <path class="line-lt" d="M20,7.5 H44 M96,7.5 H120"/>
+          <path class="flour" d="M50,0.5 C58,0.5 60,8 56,11 C53,13 50,10.5 52.5,8.8"/>
+          <path class="flour" d="M90,0.5 C82,0.5 80,8 84,11 C87,13 90,10.5 87.5,8.8"/>
+          <path class="flour" d="M44,7.5 C50,7.5 54,14 61,16"/>
+          <path class="flour" d="M96,7.5 C90,7.5 86,14 79,16"/>
+          <path class="flour" d="M70,3 L75,9 L70,15 L65,9 Z"/>
+          <circle class="jewel" cx="70" cy="9" r="1.4"/>
+          <circle class="jewel" cx="70" cy="20" r="1.2"/>
+        </symbol>
+      </defs>
+    </svg>
+
+    <div class="edge top"></div>
+    <div class="edge bottom"></div>
+    <div class="edge left"></div>
+    <div class="edge right"></div>
+
+    <svg class="corner tl"><use class="full" href="#corner-full" width="110" height="110"/><use class="simple" href="#corner-simple" width="64" height="64"/></svg>
+    <svg class="corner tr"><use class="full" href="#corner-full" width="110" height="110"/><use class="simple" href="#corner-simple" width="64" height="64"/></svg>
+    <svg class="corner bl"><use class="full" href="#corner-full" width="110" height="110"/><use class="simple" href="#corner-simple" width="64" height="64"/></svg>
+    <svg class="corner br"><use class="full" href="#corner-full" width="110" height="110"/><use class="simple" href="#corner-simple" width="64" height="64"/></svg>
+
+    <svg class="mid top"><use href="#mid-orn" width="140" height="26"/></svg>
+    <svg class="mid bottom"><use href="#mid-orn" width="140" height="26"/></svg>
+  </div>
+
+  <main>
+    <h1>Time until next meeting</h1>
+
+    <div class="countdown" id="countdown" role="timer" aria-live="off" aria-atomic="true">
+      <div class="unit"><span class="num" id="days">00</span><span class="label">days</span></div>
+      <span class="sep" aria-hidden="true">:</span>
+      <div class="unit"><span class="num" id="hours">00</span><span class="label">hours</span></div>
+      <span class="sep" aria-hidden="true">:</span>
+      <div class="unit"><span class="num" id="minutes">00</span><span class="label">minutes</span></div>
+      <span class="sep" aria-hidden="true">:</span>
+      <div class="unit"><span class="num" id="seconds">00</span><span class="label">seconds</span></div>
+    </div>
+
+    <p class="arrived" id="arrived" role="status" hidden>It&rsquo;s time!</p>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // 8 January 2027, 11:30 Europe/Dublin (Irish winter time = UTC+0)
+      // = 2027-01-08T11:30:00Z. Fixed UTC instant, so it is the same moment everywhere.
+      var TARGET = Date.UTC(2027, 0, 8, 11, 30, 0); // months are 0-based: 0 = January
+
+      var el = {
+        timer:   document.getElementById("countdown"),
+        arrived: document.getElementById("arrived"),
+        days:    document.getElementById("days"),
+        hours:   document.getElementById("hours"),
+        minutes: document.getElementById("minutes"),
+        seconds: document.getElementById("seconds")
+      };
+
+      var timeoutId = null;
+
+      function pad(n) { return n < 10 ? "0" + n : String(n); }
+
+      function plural(n, word) { return n + " " + word + (n === 1 ? "" : "s"); }
+
+      function setText(node, value) {
+        if (node.textContent !== value) node.textContent = value;
+      }
+
+      function showArrived() {
+        el.timer.hidden = true;
+        el.arrived.hidden = false;
+      }
+
+      function tick() {
+        clearTimeout(timeoutId);
+
+        // Recalculated from the device clock on every update (never decremented).
+        var remaining = TARGET - Date.now();
+
+        if (remaining <= 0) {
+          showArrived();
+          return;
+        }
+
+        // Round UP to whole seconds so the display reaches 00:00:00:00
+        // at the exact same instant "It's time!" appears – never negative.
+        var total   = Math.ceil(remaining / 1000);
+        var days    = Math.floor(total / 86400);
+        var hours   = Math.floor((total % 86400) / 3600);
+        var minutes = Math.floor((total % 3600) / 60);
+        var seconds = total % 60;
+
+        setText(el.days,    pad(days));
+        setText(el.hours,   pad(hours));
+        setText(el.minutes, pad(minutes));
+        setText(el.seconds, pad(seconds));
+
+        el.timer.setAttribute("aria-label",
+          plural(days, "day") + ", " + plural(hours, "hour") + ", " +
+          plural(minutes, "minute") + " and " + plural(seconds, "second") + " remaining");
+
+        // Schedule the next update for just after the next whole-second change.
+        var delay = (remaining % 1000) || 1000;
+        timeoutId = setTimeout(tick, delay + 15);
+      }
+
+      // Browsers slow down timers in background tabs / sleeping phones,
+      // so recalculate immediately whenever the page becomes visible again.
+      document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) tick();
+      });
+      window.addEventListener("focus", tick);
+      window.addEventListener("pageshow", tick);
+
+      tick();
+
+      // Developer check: warn (in the browser console) if Sloop Script did not load.
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('400 1em "Sloop Script"').then(function (faces) {
+          if (!faces.length) {
+            console.warn("Sloop Script did not load. Check that fonts/SloopScript-Regular.woff2 exists and the path/case matches.");
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
